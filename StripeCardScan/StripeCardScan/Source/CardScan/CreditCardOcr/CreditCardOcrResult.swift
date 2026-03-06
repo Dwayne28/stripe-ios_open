@@ -8,7 +8,7 @@
 
 import Foundation
 
-class CreditCardOcrResult: MachineLearningResult {
+public class CreditCardOcrResult: MachineLearningResult {
     let mostRecentPrediction: CreditCardOcrPrediction
     let number: String
     let expiry: String?
@@ -18,7 +18,7 @@ class CreditCardOcrResult: MachineLearningResult {
     // this is only used by Card Verify and the Liveness check and filled in by the UxModel
     var hasCenteredCard: CenteredCardState?
 
-    init(
+    public init(
         mostRecentPrediction: CreditCardOcrPrediction,
         number: String,
         expiry: String?,

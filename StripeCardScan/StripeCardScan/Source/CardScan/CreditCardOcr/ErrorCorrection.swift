@@ -1,6 +1,6 @@
 import Foundation
 
-class ErrorCorrection {
+public class ErrorCorrection {
     let stateMachine: MainLoopStateMachine
     var frames = 0
     var numbers: [String: Int] = [:]
@@ -13,7 +13,7 @@ class ErrorCorrection {
         return Double(frames) / -startTime.timeIntervalSinceNow
     }
 
-    init(
+    public init(
         stateMachine: MainLoopStateMachine
     ) {
         self.stateMachine = stateMachine

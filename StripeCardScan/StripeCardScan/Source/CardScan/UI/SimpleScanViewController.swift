@@ -56,7 +56,7 @@ import UIKit
 // this code and customize it to fit your needs -- we're fine with whatever makes
 // the most sense for your app.
 
-protocol SimpleScanDelegate: AnyObject {
+public protocol SimpleScanDelegate: AnyObject {
     func userDidCancelSimple(_ scanViewController: SimpleScanViewController)
     func userDidScanCardSimple(
         _ scanViewController: SimpleScanViewController,
@@ -64,7 +64,7 @@ protocol SimpleScanDelegate: AnyObject {
     )
 }
 
-class SimpleScanViewController: ScanBaseViewController {
+public class SimpleScanViewController: ScanBaseViewController {
 
     // used by ScanBase
     var previewView: PreviewView = PreviewView()
@@ -111,12 +111,12 @@ class SimpleScanViewController: ScanBaseViewController {
     static var torchButtonString = String.Localized.torch
     static var privacyLinkString = String.Localized.scanCardExpectedPrivacyLinkText()
 
-    weak var delegate: SimpleScanDelegate?
+    public weak var delegate: SimpleScanDelegate?
     var scanPerformancePriority: ScanPerformance = .fast
     var maxErrorCorrectionDuration: Double = 4.0
 
     // MARK: Inits
-    override init() {
+    public override init() {
         super.init()
         if UIDevice.current.userInterfaceIdiom == .pad {
             // For the iPad you can use the full screen style but you have to select "requires full screen" in
@@ -134,7 +134,7 @@ class SimpleScanViewController: ScanBaseViewController {
         fatalError("init(coder:) has not been implemented")
     }
 
-    override func viewDidLoad() {
+    public override func viewDidLoad() {
         super.viewDidLoad()
 
         setupUiComponents()
@@ -159,7 +159,7 @@ class SimpleScanViewController: ScanBaseViewController {
     //  Targets gets added on every setUpUi call.
     //
     //  Figure out a better way of allow custom buttons programmatically instead of whole UI buttons.
-    override func viewDidDisappear(_ animated: Bool) {
+    public override func viewDidDisappear(_ animated: Bool) {
         closeButton.removeTarget(self, action: #selector(cancelButtonPress), for: .touchUpInside)
         torchButton.removeTarget(self, action: #selector(torchButtonPress), for: .touchUpInside)
     }
@@ -452,7 +452,7 @@ class SimpleScanViewController: ScanBaseViewController {
     }
 
     // MARK: - Override some ScanBase functions
-    override func onScannedCard(
+    public override func onScannedCard(
         number: String,
         expiryYear: String?,
         expiryMonth: String?,
@@ -492,7 +492,7 @@ class SimpleScanViewController: ScanBaseViewController {
         }
     }
 
-    override func prediction(
+    public override func prediction(
         prediction: CreditCardOcrPrediction,
         imageData: ScannedCardImageData,
         state: MainLoopState
@@ -502,7 +502,7 @@ class SimpleScanViewController: ScanBaseViewController {
         showScannedCardDetails(prediction: prediction)
     }
 
-    override func onCameraPermissionDenied(showedPrompt: Bool) {
+    public override func onCameraPermissionDenied(showedPrompt: Bool) {
         descriptionText.isHidden = true
         torchButton.isHidden = true
 
